@@ -6,6 +6,8 @@
 
 Projenin tamamı **yerelde %100 ücretsiz ($0 AWS maliyeti)** çalışır (hata enjeksiyonlu CLI demosu, altın veri setli AI değerlendirme paketi, yerel Operasyon & İnceleme Konsolu, `cdk synth` ve CDK altyapı testleri); istendiğinde tek komutla canlı AWS pilotuna hazırdır.
 
+![BulletinFlow Operasyon ve İnceleme Konsolu Demosu](docs/assets/demo.gif)
+
 ---
 
 ## Mimari

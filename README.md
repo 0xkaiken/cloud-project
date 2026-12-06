@@ -6,6 +6,8 @@
 
 It runs **100% locally at $0 AWS cost** (CLI fault-injection demo, golden AI eval suite, Ops & Review web console, and `cdk synth` + CDK assertion tests), while remaining ready for a one-command live AWS pilot.
 
+![BulletinFlow Ops & Review Console Demo](docs/assets/demo.gif)
+
 ---
 
 ## Architecture
