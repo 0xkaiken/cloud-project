@@ -1,0 +1,128 @@
+[
+  {
+    "id": "eval-01",
+    "title": "Amazon DynamoDB launches zero-ETL integration with OpenSearch Serverless",
+    "body": "Amazon DynamoDB now supports zero-ETL replication to OpenSearch Serverless, generally available across 12 AWS regions.",
+    "expectedCategory": "product_update",
+    "expectedNeedsReview": false
+  },
+  {
+    "id": "eval-02",
+    "title": "AWS Lambda introduces SnapStart support for Python 3.13 runtimes",
+    "body": "Announcing Lambda SnapStart for Python, reducing cold-start latency by up to 90% for latency-sensitive serverless APIs.",
+    "expectedCategory": "product_update",
+    "expectedNeedsReview": false
+  },
+  {
+    "id": "eval-03",
+    "title": "Amazon SQS launches native JSON payload filtering for EventBridge Pipes",
+    "body": "New release: SQS now supports prefix and suffix payload matching directly on EventBridge Pipes filters.",
+    "expectedCategory": "product_update",
+    "expectedNeedsReview": false
+  },
+  {
+    "id": "eval-04",
+    "title": "Security Advisory CVE-2026-10912: Critical vulnerability in OpenSSL TLS handshake",
+    "body": "A critical vulnerability in OpenSSL allows remote memory corruption during TLS negotiation. Patch immediately and rotate credentials on exposed gateways.",
+    "expectedCategory": "security_advisory",
+    "expectedNeedsReview": false
+  },
+  {
+    "id": "eval-05",
+    "title": "Security Patch: IAM policy evaluation edge case for cross-account assume-role",
+    "body": "This security advisory details a privilege escalation risk in overly permissive trust policies. Apply the security patch and audit IAM roles.",
+    "expectedCategory": "security_advisory",
+    "expectedNeedsReview": false
+  },
+  {
+    "id": "eval-06",
+    "title": "Zero-day CVE-2026-33104 in container runtime image unpacker",
+    "body": "A zero-day vulnerability in containerd image extraction allows host path traversal. Update worker nodes and patch immediately.",
+    "expectedCategory": "security_advisory",
+    "expectedNeedsReview": false
+  },
+  {
+    "id": "eval-07",
+    "title": "Deprecation Notice: Node.js 18 Lambda runtime end of life schedule",
+    "body": "Node.js 18 will reach end of life and will be removed from AWS Lambda managed runtimes. Migration required to Node.js 22 to avoid breaking changes.",
+    "expectedCategory": "deprecation_breaking",
+    "expectedNeedsReview": false
+  },
+  {
+    "id": "eval-08",
+    "title": "Breaking Change: Bedrock v1 invoke endpoint sunset and removal",
+    "body": "The legacy invoke endpoint is no longer supported and will be deprecated in favor of the Converse API. Migration required before June.",
+    "expectedCategory": "deprecation_breaking",
+    "expectedNeedsReview": false
+  },
+  {
+    "id": "eval-09",
+    "title": "AWS CDK v1 end of life and sunset reminder",
+    "body": "AWS CDK v1 is deprecated and no longer supported for new constructs. Upgrade to aws-cdk-lib v2 immediately.",
+    "expectedCategory": "deprecation_breaking",
+    "expectedNeedsReview": false
+  },
+  {
+    "id": "eval-10",
+    "title": "Amazon Bedrock announces 35% price reduction for Nova Micro tokens",
+    "body": "Updated pricing for Amazon Bedrock lowers input rates per 1M tokens by 35%, delivering immediate cost savings for high-volume batch classification.",
+    "expectedCategory": "pricing_billing",
+    "expectedNeedsReview": false
+  },
+  {
+    "id": "eval-11",
+    "title": "CloudWatch Logs introduces tiered billing and expanded free tier",
+    "body": "New CloudWatch Logs pricing introduces infrequent access tiers per GB ingested and expands the monthly free tier for small serverless stacks.",
+    "expectedCategory": "pricing_billing",
+    "expectedNeedsReview": false
+  },
+  {
+    "id": "eval-12",
+    "title": "Incident Postmortem: Elevated error rates in eu-central-1 DynamoDB",
+    "body": "During a 25-minute incident, customers experienced degraded throughput and elevated error rates. Root cause was a faulty metadata cache deployment.",
+    "expectedCategory": "incident_maintenance",
+    "expectedNeedsReview": false
+  },
+  {
+    "id": "eval-13",
+    "title": "Scheduled Maintenance Window for RDS Aurora clusters in Frankfurt",
+    "body": "A scheduled maintenance window will apply OS upgrades to Aurora clusters on Sunday 03:00 UTC. Brief failover outage expected.",
+    "expectedCategory": "incident_maintenance",
+    "expectedNeedsReview": false
+  },
+  {
+    "id": "eval-14",
+    "title": "Reference Architecture: Building Resilient AI Agents with SQS and DLQ",
+    "body": "This step-by-step tutorial and reference architecture explains best practices for idempotent consumers, exponential backoff, and dead-letter queue replay.",
+    "expectedCategory": "developer_guide",
+    "expectedNeedsReview": false
+  },
+  {
+    "id": "eval-15",
+    "title": "How to implement CloudWatch Embedded Metric Format in TypeScript Lambdas",
+    "body": "A deep dive walkthrough and best practices guide showing how to emit custom CloudWatch metrics from structured JSON logs at zero extra API cost.",
+    "expectedCategory": "developer_guide",
+    "expectedNeedsReview": false
+  },
+  {
+    "id": "eval-16",
+    "title": "Community meetup photos and coffee chat recap",
+    "body": "Thanks to everyone who stopped by our local office meetup last Friday. See you all next quarter for more informal discussions.",
+    "expectedCategory": "unclassified",
+    "expectedNeedsReview": true
+  },
+  {
+    "id": "eval-17",
+    "title": "General note from partner relations",
+    "body": "Please remember to submit your holiday schedule preferences before the end of the week.",
+    "expectedCategory": "unclassified",
+    "expectedNeedsReview": true
+  },
+  {
+    "id": "eval-18",
+    "title": "Miscellaneous office logistics update",
+    "body": "Badge access at the north entrance will use the updated lobby kiosk starting Monday morning.",
+    "expectedCategory": "unclassified",
+    "expectedNeedsReview": true
+  }
+]

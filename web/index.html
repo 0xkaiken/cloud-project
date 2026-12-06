@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BulletinFlow — AWS AI Pipeline Ops Console</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #273449;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px;
+    }
+    .container { max-width: 1240px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .brand h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      font-weight: 500;
+    }
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .toggles { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); }
+    .toggles label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    button {
+      background: var(--accent);
+      color: #04121d;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    button:hover { opacity: 0.9; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button.secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    button.success { background: var(--green); color: #052e16; }
+    button.danger { background: var(--red); color: #fff; }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .kpi .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .value { font-size: 26px; font-weight: 700; margin-top: 4px; }
+    .kpi .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .tab {
+      background: transparent;
+      color: var(--muted);
+      border-radius: 8px 8px 0 0;
+      padding: 10px 16px;
+      font-weight: 600;
+      border-bottom: 2px solid transparent;
+    }
+    .tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      background: rgba(56, 189, 248, 0.06);
+    }
+    .card-list { display: grid; gap: 12px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .card-title { font-size: 15px; font-weight: 600; }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .badge.PROCESSED, .badge.APPROVED { color: var(--green); border-color: rgba(34, 197, 94, 0.35); background: rgba(34, 197, 94, 0.1); }
+    .badge.NEEDS_REVIEW { color: var(--amber); border-color: rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.1); }
+    .badge.REJECTED, .badge.DLQ { color: var(--red); border-color: rgba(239, 68, 68, 0.35); background: rgba(239, 68, 68, 0.1); }
+    .badge.cat { color: var(--purple); border-color: rgba(167, 139, 250, 0.35); background: rgba(167, 139, 250, 0.1); }
+    .summary { font-size: 13.5px; color: #cbd5e1; margin-bottom: 10px; }
+    .meta { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 14px; }
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .tag { font-size: 11px; color: var(--muted); background: var(--surface-2); padding: 2px 7px; border-radius: 6px; }
+    .review-bar {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    select, input[type="text"] {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; }
+    .banner {
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      color: #bbf7d0;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      display: none;
+    }
+    .empty { color: var(--muted); text-align: center; padding: 36px; background: var(--surface); border: 1px dashed var(--border); border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>BulletinFlow — AWS AI Pipeline Ops Console</h1>
+        <p>EventBridge Scheduler → Ingest Lambda → SQS (+DLQ) → Bedrock/Mock Processor → DynamoDB → CloudWatch EMF</p>
+      </div>
+      <span class="pill">Local Mode · $0 AWS Spend</span>
+    </header>
+
+    <div class="controls">
+      <div class="toggles">
+        <label><input type="checkbox" id="optTransient" checked /> Inject Transient 429 Retry</label>
+        <label><input type="checkbox" id="optPoison" checked /> Inject Poison Pill → DLQ</label>
+        <label><input type="checkbox" id="optLowConf" checked /> Inject Low-Confidence → Review</label>
+        <label><input type="checkbox" id="optReset" /> Reset State Before Run</label>
+      </div>
+      <div class="actions">
+        <button id="btnRun">Run Pipeline</button>
+        <button id="btnEval" class="secondary">Run AI Eval (18 Cases)</button>
+      </div>
+    </div>
+
+    <div id="banner" class="banner"></div>
+
+    <section class="kpis">
+      <div class="kpi"><div class="label">Auto-Processed</div><div class="value" id="kpiProcessed">0</div><div class="sub">High-confidence items</div></div>
+      <div class="kpi"><div class="label">Needs Review</div><div class="value" id="kpiReview" style="color:var(--amber)">0</div><div class="sub">Human-in-the-loop queue</div></div>
+      <div class="kpi"><div class="label">DLQ Depth</div><div class="value" id="kpiDlq" style="color:var(--red)">0</div><div class="sub">Isolated poison pills</div></div>
+      <div class="kpi"><div class="label">Duplicates Skipped</div><div class="value" id="kpiDupes">0</div><div class="sub">Idempotent writes</div></div>
+      <div class="kpi"><div class="label">Transient Retries</div><div class="value" id="kpiRetries">0</div><div class="sub">Recovered automatically</div></div>
+      <div class="kpi"><div class="label">Success Rate</div><div class="value" id="kpiRate" style="color:var(--green)">—</div><div class="sub" id="kpiLatency">Latency: —</div></div>
+    </section>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="bulletins">Processed Bulletins</button>
+      <button class="tab" data-tab="review">Human Review Queue</button>
+      <button class="tab" data-tab="dlq">Dead-Letter Queue (DLQ)</button>
+      <button class="tab" data-tab="runs">Run History & Metrics</button>
+    </div>
+
+    <main id="content"></main>
+  </div>
+
+  <script>
+    const CATEGORIES = [
+      'product_update', 'security_advisory', 'deprecation_breaking',
+      'pricing_billing', 'incident_maintenance', 'developer_guide', 'unclassified'
+    ];
+    let state = { bulletins: [], dlq: [], runs: [], stats: {} };
+    let activeTab = 'bulletins';
+
+    function showBanner(msg) {
+      const el = document.getElementById('banner');
+      el.textContent = msg;
+      el.style.display = 'block';
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    async function loadState() {
+      const res = await fetch('/api/state');
+      state = await res.json();
+      renderKpis();
+      renderTab();
+    }
+
+    function renderKpis() {
+      const s = state.stats || {};
+      document.getElementById('kpiProcessed').textContent = (s.processedCount || 0) + (s.approvedCount || 0);
+      document.getElementById('kpiReview').textContent = s.needsReviewCount || 0;
+      document.getElementById('kpiDlq').textContent = s.dlqCount || 0;
+      document.getElementById('kpiDupes').textContent = s.totalSkippedDuplicates || 0;
+      document.getElementById('kpiRetries').textContent = s.totalRetries || 0;
+      if (s.latestRun) {
+        document.getElementById('kpiRate').textContent = `${(s.latestRun.successRate * 100).toFixed(1)}%`;
+        document.getElementById('kpiLatency').textContent = `avg ${s.latestRun.avgLatencyMs}ms / p95 ${s.latestRun.p95LatencyMs}ms`;
+      }
+    }
+
+    function renderTab() {
+      const root = document.getElementById('content');
+      if (activeTab === 'bulletins') {
+        const items = state.bulletins.filter((b) => b.status !== 'NEEDS_REVIEW');
+        if (!items.length) {
+          root.innerHTML = '<div class="empty">No processed bulletins yet. Click <b>Run Pipeline</b> above to execute a local run.</div>';
+          return;
+        }
+        root.innerHTML = `<div class="card-list">${items.map((b) => {
+          const cat = b.review?.overrideCategory || b.classification.category;
+          return `
+            <div class="card">
+              <div class="card-head">
+                <div class="card-title">${escapeHtml(b.title)}</div>
+                <div class="badges">
+                  <span class="badge cat">${escapeHtml(cat)}</span>
+                  <span class="badge ${b.status}">${b.status}</span>
+                </div>
+              </div>
+              <div class="summary">${escapeHtml(b.classification.summary)}</div>
+              <div class="meta">
+                <span>Confidence: <b>${(b.classification.confidence * 100).toFixed(0)}%</b></span>
+                <span>Attempts: <b>${b.attempts}</b></span>
+                <span>Model: <b>${escapeHtml(b.model.modelId)}</b> (${escapeHtml(b.model.promptVersion)})</span>
+                <span>Latency: <b>${b.model.latencyMs}ms</b></span>
+                <span>Key: <code>${b.idempotencyKey.slice(0, 12)}</code></span>
+              </div>
+              <div class="tags">${(b.classification.tags || []).map((t) => `<span class="tag">#${escapeHtml(t)}</span>`).join('')}</div>
+            </div>`;
+        }).join('')}</div>`;
+      } else if (activeTab === 'review') {
+        const items = state.bulletins.filter((b) => b.status === 'NEEDS_REVIEW');
+        if (!items.length) {
+          root.innerHTML = '<div class="empty">Human review queue is empty. All items are resolved or auto-processed.</div>';
+          return;
+        }
+        root.innerHTML = `<div class="card-list">${items.map((b) => `
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">${escapeHtml(b.title)}</div>
+              <div class="badges">
+                <span class="badge NEEDS_REVIEW">${escapeHtml(b.reviewReason || 'NEEDS_REVIEW')}</span>
+                <span class="badge cat">${escapeHtml(b.classification.category)} (${(b.classification.confidence * 100).toFixed(0)}%)</span>
+              </div>
+            </div>
+            <div class="summary">${escapeHtml(b.classification.summary)}</div>
+            <div class="meta"><span>Reasoning: ${escapeHtml(b.classification.reasoning)}</span></div>
+            <div class="review-bar">
+              <select id="cat-${b.idempotencyKey}">
+                ${CATEGORIES.map((c) => `<option value="${c}" ${c === b.classification.category ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+              <input type="text" id="note-${b.idempotencyKey}" placeholder="Optional reviewer note..." />
+              <button class="success" onclick="submitReview('${b.idempotencyKey}', 'APPROVED')">Approve</button>
+              <button class="danger" onclick="submitReview('${b.idempotencyKey}', 'REJECTED')">Reject</button>
+            </div>
+          </div>`).join('')}</div>`;
+      } else if (activeTab === 'dlq') {
+        if (!state.dlq.length) {
+          root.innerHTML = '<div class="empty">Dead-Letter Queue is empty. Enable "Inject Poison Pill → DLQ" and run the pipeline to test DLQ isolation.</div>';
+          return;
+        }
+        root.innerHTML = `<div class="card-list">${state.dlq.map((m) => `
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">${escapeHtml(m.bulletin.title)}</div>
+              <span class="badge DLQ">DLQ · Attempts: ${m.receiveCount}</span>
+            </div>
+            <div class="summary" style="color:#fca5a5">${escapeHtml(m.failureReason)}</div>
+            <div class="meta">
+              <span>Message ID: <code>${m.messageId.slice(0, 12)}</code></span>
+              <span>Failed at: ${escapeHtml(m.failedAt)}</span>
+            </div>
+            <div class="review-bar">
+              <button onclick="replayDlq('${m.messageId}')">Replay Message</button>
+            </div>
+          </div>`).join('')}</div>`;
+      } else {
+        if (!state.runs.length) {
+          root.innerHTML = '<div class="empty">No pipeline runs recorded yet.</div>';
+          return;
+        }
+        root.innerHTML = `
+          <div class="card">
+            <table>
+              <thead>
+                <tr>
+                  <th>Run ID</th><th>Fetched</th><th>Enqueued</th><th>Dupes Skipped</th>
+                  <th>Processed</th><th>Review</th><th>Retries</th><th>DLQ</th><th>Success</th><th>p95</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${state.runs.map((r) => `
+                  <tr>
+                    <td><code>${escapeHtml(r.runId)}</code></td>
+                    <td>${r.fetchedCount}</td>
+                    <td>${r.enqueuedCount}</td>
+                    <td>${r.skippedDuplicateCount}</td>
+                    <td>${r.processedCount}</td>
+                    <td>${r.needsReviewCount}</td>
+                    <td>${r.retriedCount}</td>
+                    <td>${r.dlqCount}</td>
+                    <td>${(r.successRate * 100).toFixed(1)}%</td>
+                    <td>${r.p95LatencyMs}ms</td>
+                  </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>`;
+      }
+    }
+
+    window.submitReview = async (key, decision) => {
+      const overrideCategory = document.getElementById(`cat-${key}`).value;
+      const reviewerNote = document.getElementById(`note-${key}`).value;
+      await fetch(`/api/bulletins/${encodeURIComponent(key)}/review`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ decision, overrideCategory, reviewerNote }),
+      });
+      showBanner(`Bulletin ${key.slice(0, 10)} marked as ${decision} (${overrideCategory}).`);
+      await loadState();
+    };
+
+    window.replayDlq = async (messageId) => {
+      await fetch(`/api/dlq/${encodeURIComponent(messageId)}/replay`, { method: 'POST' });
+      showBanner(`DLQ message ${messageId.slice(0, 10)} replayed and processed cleanly.`);
+      await loadState();
+    };
+
+    document.getElementById('btnRun').addEventListener('click', async () => {
+      const btn = document.getElementById('btnRun');
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/run', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            injectTransientError: document.getElementById('optTransient').checked,
+            injectPoisonPill: document.getElementById('optPoison').checked,
+            injectLowConfidence: document.getElementById('optLowConf').checked,
+            resetState: document.getElementById('optReset').checked,
+          }),
+        });
+        const { summary } = await res.json();
+        showBanner(
+          `Run ${summary.runId}: fetched ${summary.fetchedCount}, skipped ${summary.skippedDuplicateCount} duplicates, processed ${summary.processedCount}, needs_review ${summary.needsReviewCount}, retries ${summary.retriedCount}, DLQ ${summary.dlqCount}.`
+        );
+        await loadState();
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('btnEval').addEventListener('click', async () => {
+      const btn = document.getElementById('btnEval');
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/eval', { method: 'POST' });
+        const { report } = await res.json();
+        showBanner(
+          `AI Eval (${report.totalCases} cases): Accuracy ${(report.categoryAccuracy * 100).toFixed(1)}% · Schema ${(report.schemaPassRate * 100).toFixed(1)}% · Review Routing ${(report.reviewRoutingAccuracy * 100).toFixed(1)}% · Gate: ${report.passed ? 'PASS' : 'FAIL'}`
+        );
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.querySelectorAll('.tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        activeTab = tab.dataset.tab;
+        renderTab();
+      });
+    });
+
+    loadState();
+  </script>
+</body>
+</html>

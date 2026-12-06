@@ -1,0 +1,45 @@
+{
+  "name": "bulletin-flow",
+  "version": "1.0.0",
+  "description": "Scheduled serverless AI bulletin ingestion, classification, summarization, and human-review pipeline on AWS (TypeScript + CDK + Bedrock + SQS/DLQ + DynamoDB + CloudWatch)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src infra tests",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "demo": "tsx src/local/runner.ts",
+    "demo:chaos": "tsx src/local/runner.ts --inject-transient-error --inject-poison-pill --inject-low-confidence --run-twice",
+    "eval": "tsx src/eval/run-eval.ts",
+    "ui": "tsx src/local/server.ts",
+    "cdk:synth": "cdk synth --app \"npx tsx infra/bin/app.ts\" --output cdk.out",
+    "cdk:test": "vitest run infra/test"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.750.0",
+    "@aws-sdk/client-dynamodb": "^3.750.0",
+    "@aws-sdk/client-sqs": "^3.750.0",
+    "@aws-sdk/lib-dynamodb": "^3.750.0",
+    "fast-xml-parser": "^4.5.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.20.1",
+    "@types/aws-lambda": "^8.10.147",
+    "@types/node": "^22.13.4",
+    "aws-cdk": "^2.178.2",
+    "aws-cdk-lib": "^2.178.2",
+    "constructs": "^10.4.2",
+    "esbuild": "^0.25.0",
+    "eslint": "^9.20.1",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.24.1",
+    "vitest": "^3.0.7"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

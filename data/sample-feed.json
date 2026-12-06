@@ -1,0 +1,75 @@
+{
+  "sourceId": "aws-tech-bulletins",
+  "items": [
+    {
+      "id": "aws-2026-001",
+      "title": "Amazon Bedrock now supports structured JSON tool outputs in eu-central-1",
+      "body": "Amazon Bedrock launches native structured JSON schema enforcement for Nova Micro and Claude models in eu-central-1. Teams building serverless AI pipelines can now validate outputs deterministically with lower retry overhead.",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/bedrock-structured-outputs/",
+      "publishedAt": "2026-12-01T09:00:00Z"
+    },
+    {
+      "id": "aws-2026-002",
+      "title": "Security Advisory CVE-2026-41209: Patch Node.js HTTP/2 parser vulnerability",
+      "body": "A high-severity vulnerability (CVE-2026-41209) affecting HTTP/2 header frame parsing allows denial of service on exposed Lambda Function URLs. Patch immediately and rotate credentials if suspicious traffic is observed.",
+      "url": "https://aws.amazon.com/security/security-bulletins/aws-2026-002/",
+      "publishedAt": "2026-12-02T11:30:00Z"
+    },
+    {
+      "id": "aws-2026-003",
+      "title": "End of Life Notice: AWS SDK for JavaScript v2 deprecation and removal timeline",
+      "body": "AWS SDK for JavaScript v2 will reach end of life and will be removed from managed Lambda runtimes next quarter. Migration required to modular AWS SDK v3 packages to avoid breaking changes.",
+      "url": "https://aws.amazon.com/blogs/developer/sdk-v2-eol/",
+      "publishedAt": "2026-12-03T14:00:00Z"
+    },
+    {
+      "id": "aws-2026-004",
+      "title": "AWS Lambda announces 20% price reduction for ARM64 Graviton compute",
+      "body": "Effective immediately, AWS Lambda pricing for ARM64 Graviton functions includes a 20% price reduction per GB-second and expanded free tier limits for event-driven workloads.",
+      "url": "https://aws.amazon.com/lambda/pricing/",
+      "publishedAt": "2026-12-04T08:15:00Z"
+    },
+    {
+      "id": "aws-2026-005",
+      "title": "Postmortem: Elevated error rates in eu-central-1 SQS API during maintenance window",
+      "body": "Between 02:10 UTC and 02:45 UTC, customers experienced degraded latency and elevated error rates on SQS SendMessage calls. Root cause was traced to a misconfigured routing table during a scheduled maintenance window.",
+      "url": "https://health.aws.amazon.com/health/status",
+      "publishedAt": "2026-12-04T16:40:00Z"
+    },
+    {
+      "id": "aws-2026-006",
+      "title": "Reference Architecture: Idempotent SQS Consumers with DynamoDB Conditional Writes",
+      "body": "This step-by-step tutorial and reference architecture walks through best practices for building at-least-once SQS Lambda consumers using DynamoDB attribute_not_exists conditional writes and DLQ redrive policies.",
+      "url": "https://aws.amazon.com/blogs/compute/idempotent-sqs-dynamodb/",
+      "publishedAt": "2026-12-05T10:00:00Z"
+    },
+    {
+      "id": "aws-2026-007",
+      "title": "[TRANSIENT] EventBridge Scheduler introduces sub-minute precision for serverless cron jobs",
+      "body": "EventBridge Scheduler is now generally available with sub-minute scheduling and native SQS dead-letter target support for resilient batch orchestration.",
+      "url": "https://aws.amazon.com/eventbridge/scheduler/",
+      "publishedAt": "2026-12-05T13:20:00Z"
+    },
+    {
+      "id": "aws-2026-008",
+      "title": "[AMBIGUOUS] Quarterly partner ecosystem roundup and community notes",
+      "body": "Thank you to everyone who joined our regional community coffee meetup this month. Check back next week for photos and general announcements from partner teams.",
+      "url": "https://example.com/community/roundup",
+      "publishedAt": "2026-12-06T09:30:00Z"
+    },
+    {
+      "id": "aws-2026-001",
+      "title": "Amazon Bedrock now supports structured JSON tool outputs in eu-central-1",
+      "body": "Amazon Bedrock launches native structured JSON schema enforcement for Nova Micro and Claude models in eu-central-1. Teams building serverless AI pipelines can now validate outputs deterministically with lower retry overhead.",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/bedrock-structured-outputs/",
+      "publishedAt": "2026-12-01T09:00:00Z"
+    },
+    {
+      "id": "aws-2026-009",
+      "title": "[POISON] Corrupted vendor webhook payload test record",
+      "body": "This synthetic bulletin triggers a permanent model rejection when --inject-poison-pill is enabled, proving DLQ isolation and manual replay without blocking healthy items.",
+      "url": "https://example.com/bulletins/poison-test",
+      "publishedAt": "2026-12-06T12:00:00Z"
+    }
+  ]
+}
